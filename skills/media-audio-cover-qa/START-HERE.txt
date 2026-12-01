@@ -1,0 +1,36 @@
+==================================================
+Media Audio & Cover QA — Quick Start (30 Seconds)
+==================================================
+
+No terminal commands required. Works on macOS, Windows, and Linux
+without triggering macOS Gatekeeper or Windows SmartScreen popups.
+
+STEP 1 — Open your AI assistant
+Open a new chat in Codex App, Antigravity, Cursor, Gemini CLI, or OpenCode.
+
+STEP 2 — Install (Drag & Paste)
+Drag this entire "media-audio-cover-qa" folder into the chat, then paste:
+
+  Install the media-audio-cover-qa skill from this folder by running
+  installers/install.py, then tell me if my computer is ready.
+
+STEP 3 — Test on your video or cover
+Drag any vertical Short (.mp4) or cover image (.png / .jpg) into the chat
+and ask:
+
+  Use media-audio-cover-qa to check my video audio loudness, TTS whistles,
+  and cover safe zones, and save a safe-zone preview image for me.
+
+--------------------------------------------------
+Optional: Manual Terminal Install (Developers)
+--------------------------------------------------
+Open Terminal inside this folder and run:
+
+  python3 installers/install.py
+
+Requirements:
+- Python 3.10+ (for running audits)
+- FFmpeg / ffprobe (free):
+    macOS:   brew install ffmpeg
+    Windows: winget install Gyan.FFmpeg
+    Linux:   sudo apt install ffmpeg

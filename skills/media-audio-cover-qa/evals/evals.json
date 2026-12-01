@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "skill": "media-audio-cover-qa",
+  "zero_external_deps": true,
+  "prerequisite": {
+    "id": "preflight",
+    "script": "scripts/preflight.py",
+    "args": ["--format", "json"],
+    "expected_exit_code": 0
+  },
+  "cases": [
+    {
+      "id": "case_1_red_audio",
+      "name": "RED audio: 4800 Hz TTS whistle + quiet -38 LUFS",
+      "polarity": "RED",
+      "script": "scripts/audit_audio.py",
+      "description": "Synthesizes a 3.0s WAV containing a stationary 4800 Hz whistle over a quiet -38 LUFS modulated bed and checks audit_audio.py exits 1 while flagging 4800 Hz and loudness defects.",
+      "expected_exit_code": 1,
+      "required_markers": ["4800", "lufs"]
+    },
+    {
+      "id": "case_2_red_master_mismatch",
+      "name": "RED master mismatch: delayed/corrupted MP4 vs master WAV",
+      "polarity": "RED",
+      "script": "scripts/audit_audio.py",
+      "description": "Synthesizes a clean master WAV with a quiet pause gap and renders a delayed MP4 with elevated pause-window noise; verifies audit_audio.py --master exits 1 and flags correlation/pause defect.",
+      "expected_exit_code": 1,
+      "required_markers": ["correlation", "pause"]
+    },
+    {
+      "id": "case_3_green_audio",
+      "name": "GREEN audio: -16 LUFS speech-like modulated audio matching master WAV",
+      "polarity": "GREEN",
+      "script": "scripts/audit_audio.py",
+      "description": "Synthesizes a clean speech-like modulated master WAV normalized to -16 LUFS (with a clean pause window) and matching AAC MP4; verifies audit_audio.py --master exits 0.",
+      "expected_exit_code": 0,
+      "required_markers": ["pass"]
+    },
+    {
+      "id": "case_4_red_cover",
+      "name": "RED cover: 1080x1920 cover clipped in y=30..160 (outside 3:4 crop & 9:19.55 bezel)",
+      "polarity": "RED",
+      "script": "scripts/audit_cover.py",
+      "description": "Generates a 1080x1920 PNG cover with high-contrast foreground title blocks inside y=30..160 and verifies audit_cover.py exits 1 in both layout-json and pixel-scan modes.",
+      "expected_exit_code": 1,
+      "required_markers": ["safe", "overflow"]
+    },
+    {
+      "id": "case_5_green_cover",
+      "name": "GREEN cover + overlay: centered safe typography/subject inside 3:4 & 9:19.55",
+      "polarity": "GREEN",
+      "script": "scripts/audit_cover.py",
+      "description": "Generates a 1080x1920 PNG cover with centered high-contrast content inside x=180..900, y=320..1500; verifies audit_cover.py --overlay-out exits 0 and emits a valid PNG.",
+      "expected_exit_code": 0,
+      "required_markers": ["pass", "png"]
+    },
+    {
+      "id": "case_6_skill_hygiene",
+      "name": "GREEN skill hygiene: scripts/sync_skills.py --check",
+      "polarity": "GREEN",
+      "script": "../../scripts/sync_skills.py",
+      "description": "Executes scripts/sync_skills.py --check across the public MIT skill and .agents metadata to confirm G1+G2 quarantine and packaging compliance.",
+      "expected_exit_code": 0,
+      "required_markers": ["pass"]
+    },
+    {
+      "id": "case_7_green_subtle_grid_cover",
+      "name": "GREEN subtle grid cover: faint paper/grid background with safe centered card",
+      "polarity": "GREEN",
+      "script": "scripts/audit_cover.py",
+      "description": "Generates a 1080x1920 PNG cover with a subtle beige grid background (step delta ~24) extending into outer margins plus a centered safe foreground card; verifies audit_cover.py Mode B exits 0 without false-positive margin failures.",
+      "expected_exit_code": 0,
+      "required_markers": ["pass"]
+    },
+    {
+      "id": "case_8_red_video_auto_skip_intro",
+      "name": "RED video auto-skip intro: blank 0.0s fade-in followed by clipped 0.5s headline",
+      "polarity": "RED",
+      "script": "scripts/audit_cover.py",
+      "description": "Generates a 2.0s 1080x1920 MP4 whose opening 0.4s is a blank solid canvas and 0.5s..2.0s shows a clipped headline in y=30..160; verifies audit_cover.py --timestamp auto skips frame 0, sets frame_selection=auto_skipped_blank_intro, and exits 1.",
+      "expected_exit_code": 1,
+      "required_markers": ["auto_skipped_blank_intro", "overflow"]
+    }
+  ]
+}

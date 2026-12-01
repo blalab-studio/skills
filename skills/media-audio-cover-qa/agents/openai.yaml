@@ -1,0 +1,6 @@
+interface:
+  display_name: "Media Audio & Cover QA"
+  short_description: "Deterministic LUFS/TTS whistle audio checks and 9:16/3:4/4:5 cover safe-zone audits using Python stdlib and FFmpeg."
+  default_prompt: "Use $media-audio-cover-qa to run scripts/preflight.py, scripts/audit_audio.py, and scripts/audit_cover.py with --format json and fix any reported defects."
+policy:
+  allow_implicit_invocation: true

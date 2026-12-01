@@ -1,0 +1,20 @@
+{
+  "name": "media-qa-plugins",
+  "interface": {
+    "displayName": "Media Audio & Cover QA"
+  },
+  "plugins": [
+    {
+      "name": "media-audio-cover-qa",
+      "source": {
+        "source": "local",
+        "path": "./skills/media-audio-cover-qa"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Media"
+    }
+  ]
+}

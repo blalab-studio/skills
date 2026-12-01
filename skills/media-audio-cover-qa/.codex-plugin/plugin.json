@@ -1,0 +1,20 @@
+{
+  "name": "media-audio-cover-qa",
+  "version": "1.1.0",
+  "description": "Zero-dependency Python stdlib + FFmpeg audio (LUFS, true peak, 4800/9600 Hz TTS whistles, master WAV sync) and 9:16/3:4/4:5 cover safe-zone QA skill.",
+  "author": {
+    "name": "media-audio-cover-qa Contributors"
+  },
+  "license": "MIT",
+  "skills": "./",
+  "interface": {
+    "displayName": "Media Audio & Cover QA",
+    "shortDescription": "Audit vertical video audio and 9:16 / 3:4 / 4:5 cover safe zones with Python stdlib + FFmpeg.",
+    "longDescription": "Deterministic pre-publish QA checks for Remotion, HyperFrames, and vertical Shorts: integrated loudness (-16 LUFS), true-peak headroom, 4800/9600 Hz TTS whistle detection, master WAV correlation, iPhone 9:19.55 bezel margins, and 3:4 discovery feed crop guides.",
+    "category": "Media",
+    "capabilities": [
+      "Read",
+      "Execute"
+    ]
+  }
+}
