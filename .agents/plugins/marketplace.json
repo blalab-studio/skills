@@ -1,7 +1,7 @@
 {
   "name": "media-qa-plugins",
   "interface": {
-    "displayName": "Media Audio & Cover QA"
+    "displayName": "BLAlab Studio Media QA"
   },
   "plugins": [
     {
@@ -9,6 +9,18 @@
       "source": {
         "source": "local",
         "path": "./skills/media-audio-cover-qa"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Media"
+    },
+    {
+      "name": "subtitle-sync-wrap-qa",
+      "source": {
+        "source": "local",
+        "path": "./skills/subtitle-sync-wrap-qa"
       },
       "policy": {
         "installation": "AVAILABLE",

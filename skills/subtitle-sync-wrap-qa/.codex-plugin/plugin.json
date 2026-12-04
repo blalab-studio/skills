@@ -1,0 +1,15 @@
+{
+  "name": "subtitle-sync-wrap-qa",
+  "version": "1.0.0",
+  "description": "Local timing, reading speed, glyph, wrap and caption placement checks for timed subtitles.",
+  "author": {"name": "BLAlab Studio"},
+  "license": "MIT",
+  "skills": "./",
+  "interface": {
+    "displayName": "Subtitle Sync & Wrap QA",
+    "shortDescription": "Check captions and export a clean SRT sidecar.",
+    "longDescription": "Audit SRT, WebVTT and JSON captions, inspect cue-level findings and check a supplied caption box against portrait frame margins.",
+    "category": "Media",
+    "capabilities": ["Read", "Execute"]
+  }
+}

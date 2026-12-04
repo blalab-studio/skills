@@ -1,0 +1,24 @@
+Subtitle Sync & Wrap QA | BLAlab Studio
+
+1. Unzip the download. Open your project in Codex, Antigravity, Cursor,
+   Gemini CLI or OpenCode. Drag the extracted subtitle-sync-wrap-qa folder
+   into the conversation. In a terminal chat, paste its quoted path.
+
+2. Ask your assistant:
+   "Run installers/install.py from this folder and show the preflight result."
+   The installer copies the skill to ~/.codex/skills and ~/.agents/skills.
+   You can also use the extracted folder directly if your editor uses a
+   different discovery path.
+
+3. Drop your SRT, VTT or JSON captions into the chat and ask:
+   "Check these captions for a 42-second 9:16 Short. Show each cue I need
+   to review. If everything passes, export captions.clean.srt."
+   Supply your real runtime, aspect and, for placement checks, the caption
+   box coordinates and canvas dimensions from your editor.
+
+From a terminal in the extracted folder:
+  python3 scripts/preflight.py
+  python3 scripts/audit_subtitles.py --input captions.srt --duration 42
+
+On Windows, use py -3 in place of python3. Python 3.9 or newer works.
+Only the optional --video duration lookup needs ffprobe on PATH.

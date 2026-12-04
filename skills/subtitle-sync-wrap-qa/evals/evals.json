@@ -1,0 +1,602 @@
+{
+  "skill": "subtitle-sync-wrap-qa",
+  "cases": [
+    {
+      "id": "srt_clean_export",
+      "extension": "srt",
+      "input": "7\n00:00:00,000 --> 00:00:03,000\n音量 -16 LUFS\n",
+      "args": [
+        "--export-srt",
+        "out.srt"
+      ],
+      "exit": 0,
+      "codes": [],
+      "sidecar": "1\n00:00:00,000 --> 00:00:03,000\n音量 -16 LUFS\n\n"
+    },
+    {
+      "id": "vtt_entities_and_settings",
+      "extension": "vtt",
+      "input": "WEBVTT demo\n\nNOTE editor\nignore\n\nclip-A\n00:00.000 --> 00:03.000 align:start\n<v Host>Hello &amp; <i>bye</i>\n",
+      "args": [
+        "--export-srt",
+        "out.srt"
+      ],
+      "exit": 0,
+      "codes": [],
+      "sidecar": "1\n00:00:00,000 --> 00:00:03,000\nHello & bye\n\n"
+    },
+    {
+      "id": "millisecond_clock",
+      "extension": "json",
+      "input": {
+        "cues": [
+          {
+            "id": "A",
+            "start_ms": 250,
+            "end_ms": 1250,
+            "text": "你好"
+          }
+        ]
+      },
+      "args": [
+        "--export-srt",
+        "out.srt"
+      ],
+      "exit": 0,
+      "codes": [],
+      "sidecar": "1\n00:00:00,250 --> 00:00:01,250\n你好\n\n"
+    },
+    {
+      "id": "overlap_blocks_export",
+      "extension": "json",
+      "input": [
+        {
+          "start": 0,
+          "end": 2,
+          "text": "Hello"
+        },
+        {
+          "start": 1.58,
+          "end": 4,
+          "text": "Hello"
+        }
+      ],
+      "args": [
+        "--export-srt",
+        "out.srt"
+      ],
+      "exit": 1,
+      "codes": [
+        "overlap"
+      ],
+      "message": "420"
+    },
+    {
+      "id": "out_of_order",
+      "extension": "json",
+      "input": [
+        {
+          "start": 2,
+          "end": 3,
+          "text": "Hello"
+        },
+        {
+          "start": 0,
+          "end": 2,
+          "text": "Hello"
+        }
+      ],
+      "args": [],
+      "exit": 1,
+      "codes": [
+        "out_of_order",
+        "overlap"
+      ]
+    },
+    {
+      "id": "zero_duration",
+      "extension": "json",
+      "input": [
+        {
+          "start": 1,
+          "end": 1,
+          "text": "Hello"
+        }
+      ],
+      "args": [],
+      "exit": 1,
+      "codes": [
+        "negative_or_zero_duration"
+      ]
+    },
+    {
+      "id": "backwards_duration",
+      "extension": "json",
+      "input": [
+        {
+          "start": 2,
+          "end": 1,
+          "text": "Hello"
+        }
+      ],
+      "args": [],
+      "exit": 1,
+      "codes": [
+        "negative_or_zero_duration"
+      ]
+    },
+    {
+      "id": "flash",
+      "extension": "json",
+      "input": [
+        {
+          "start": 0,
+          "end": 0.349,
+          "text": "Hi"
+        }
+      ],
+      "args": [],
+      "exit": 1,
+      "codes": [
+        "flash_too_short"
+      ]
+    },
+    {
+      "id": "timing_boundaries",
+      "extension": "json",
+      "input": [
+        {
+          "start": 0,
+          "end": 0.35,
+          "text": "Hi"
+        },
+        {
+          "start": 0.35,
+          "end": 1.05,
+          "text": "Hello"
+        }
+      ],
+      "args": [
+        "--duration",
+        "1"
+      ],
+      "exit": 0,
+      "codes": []
+    },
+    {
+      "id": "target_overrun",
+      "extension": "json",
+      "input": [
+        {
+          "start": 0,
+          "end": 1.051,
+          "text": "Hello"
+        }
+      ],
+      "args": [
+        "--duration",
+        "1"
+      ],
+      "exit": 1,
+      "codes": [
+        "exceeds_duration"
+      ]
+    },
+    {
+      "id": "mixed_cps",
+      "extension": "json",
+      "input": [
+        {
+          "start": 0,
+          "end": 1,
+          "text": "先聽清楚再調音量 LUFS peak"
+        }
+      ],
+      "args": [],
+      "exit": 1,
+      "codes": [
+        "cps_too_fast"
+      ],
+      "message": "10.4"
+    },
+    {
+      "id": "latin_cps",
+      "extension": "json",
+      "input": [
+        {
+          "start": 0,
+          "end": 1,
+          "text": "Quick"
+        }
+      ],
+      "args": [
+        "--max-en-cps",
+        "4"
+      ],
+      "exit": 1,
+      "codes": [
+        "cps_too_fast"
+      ],
+      "message": "5.0"
+    },
+    {
+      "id": "cps_at_custom_limit",
+      "extension": "json",
+      "input": [
+        {
+          "start": 0,
+          "end": 1,
+          "text": "短句"
+        }
+      ],
+      "args": [
+        "--max-cjk-cps",
+        "2"
+      ],
+      "exit": 0,
+      "codes": []
+    },
+    {
+      "id": "risk_classes",
+      "extension": "json",
+      "input": [
+        {
+          "start": 0,
+          "end": 3,
+          "text": "a\u2212b\u200b\ufeff\u200c\u200d\u00a0\ufffd\t"
+        }
+      ],
+      "args": [],
+      "exit": 1,
+      "codes": [
+        "tofu_risk_minus",
+        "invisible_char",
+        "replacement_char",
+        "control_char"
+      ]
+    },
+    {
+      "id": "force_keeps_findings",
+      "extension": "json",
+      "input": [
+        {
+          "start": 0,
+          "end": 3,
+          "text": "x\u2212y"
+        }
+      ],
+      "args": [
+        "--export-srt",
+        "out.srt",
+        "--force-export"
+      ],
+      "exit": 1,
+      "codes": [
+        "tofu_risk_minus"
+      ],
+      "sidecar": "1\n00:00:00,000 --> 00:00:03,000\nx\u2212y\n\n"
+    },
+    {
+      "id": "lines_and_width",
+      "extension": "json",
+      "input": [
+        {
+          "start": 0,
+          "end": 3,
+          "text": "天地山水\n配音\n字幕"
+        }
+      ],
+      "args": [
+        "--max-width",
+        "3"
+      ],
+      "exit": 1,
+      "codes": [
+        "too_many_lines",
+        "line_too_wide"
+      ]
+    },
+    {
+      "id": "cjk_orphan",
+      "extension": "json",
+      "input": [
+        {
+          "start": 0,
+          "end": 3,
+          "text": "戴上耳機聽清楚這個世\n界。"
+        }
+      ],
+      "args": [],
+      "exit": 1,
+      "codes": [
+        "orphan_wrap"
+      ]
+    },
+    {
+      "id": "latin_orphan",
+      "extension": "json",
+      "input": [
+        {
+          "start": 0,
+          "end": 3,
+          "text": "We listened again\nto."
+        }
+      ],
+      "args": [],
+      "exit": 1,
+      "codes": [
+        "orphan_wrap"
+      ]
+    },
+    {
+      "id": "short_stack",
+      "extension": "json",
+      "input": [
+        {
+          "start": 0,
+          "end": 3,
+          "text": "世\n界。"
+        }
+      ],
+      "args": [],
+      "exit": 0,
+      "codes": []
+    },
+    {
+      "id": "ascii_width_boundary",
+      "extension": "json",
+      "input": [
+        {
+          "start": 0,
+          "end": 3,
+          "text": "abcd"
+        }
+      ],
+      "args": [
+        "--max-width",
+        "2.08"
+      ],
+      "exit": 0,
+      "codes": []
+    },
+    {
+      "id": "ascii_width_over",
+      "extension": "json",
+      "input": [
+        {
+          "start": 0,
+          "end": 3,
+          "text": "abcd"
+        }
+      ],
+      "args": [
+        "--max-width",
+        "2.07"
+      ],
+      "exit": 1,
+      "codes": [
+        "line_too_wide"
+      ]
+    },
+    {
+      "id": "shorts_edges_touch",
+      "extension": "json",
+      "input": [
+        {
+          "start": 0,
+          "end": 3,
+          "text": "Hello"
+        }
+      ],
+      "args": [],
+      "exit": 0,
+      "codes": [],
+      "layout": {
+        "canvas_width": 100,
+        "canvas_height": 100,
+        "caption_box": {
+          "x": 7,
+          "y": 12,
+          "width": 86,
+          "height": 68
+        }
+      }
+    },
+    {
+      "id": "shorts_all_edges",
+      "extension": "json",
+      "input": [
+        {
+          "start": 0,
+          "end": 3,
+          "text": "Hello"
+        }
+      ],
+      "args": [],
+      "exit": 1,
+      "codes": [
+        "safe_zone_side",
+        "safe_zone_top",
+        "safe_zone_bottom"
+      ],
+      "layout": {
+        "canvas_width": 100,
+        "canvas_height": 100,
+        "caption_box": {
+          "x": 6,
+          "y": 11,
+          "width": 88,
+          "height": 70
+        }
+      }
+    },
+    {
+      "id": "portrait_edges_touch",
+      "extension": "json",
+      "input": [
+        {
+          "start": 0,
+          "end": 3,
+          "text": "Hello"
+        }
+      ],
+      "args": [
+        "--aspect",
+        "4:5"
+      ],
+      "exit": 0,
+      "codes": [],
+      "layout": {
+        "canvas_width": 100,
+        "canvas_height": 125,
+        "caption_box": {
+          "x": 6,
+          "y": 7.5,
+          "width": 88,
+          "height": 110
+        }
+      }
+    },
+    {
+      "id": "portrait_unsafe",
+      "extension": "json",
+      "input": [
+        {
+          "start": 0,
+          "end": 3,
+          "text": "Hello"
+        }
+      ],
+      "args": [
+        "--aspect",
+        "4:5"
+      ],
+      "exit": 1,
+      "codes": [
+        "safe_zone_side",
+        "safe_zone_top",
+        "safe_zone_bottom"
+      ],
+      "layout": {
+        "canvas_width": 100,
+        "canvas_height": 125,
+        "caption_box": {
+          "x": 7,
+          "y": 7,
+          "width": 88,
+          "height": 111
+        }
+      }
+    },
+    {
+      "id": "landscape_no_preset",
+      "extension": "json",
+      "input": [
+        {
+          "start": 0,
+          "end": 3,
+          "text": "山山山山山山山山山山山山山山山山山山山山山山山山山山山山"
+        }
+      ],
+      "args": [
+        "--aspect",
+        "16:9"
+      ],
+      "exit": 0,
+      "codes": [],
+      "layout": {
+        "canvas_width": 160,
+        "canvas_height": 90,
+        "caption_box": {
+          "x": 0,
+          "y": 0,
+          "width": 160,
+          "height": 90
+        }
+      }
+    },
+    {
+      "id": "bad_layout",
+      "extension": "json",
+      "input": [
+        {
+          "start": 0,
+          "end": 3,
+          "text": "Hello"
+        }
+      ],
+      "args": [],
+      "exit": 2,
+      "codes": [],
+      "layout": {
+        "canvas_width": 1080
+      }
+    },
+    {
+      "id": "missing_ms_field",
+      "extension": "json",
+      "input": [
+        {
+          "start_ms": 5,
+          "text": "Hi"
+        }
+      ],
+      "args": [],
+      "exit": 2,
+      "codes": []
+    },
+    {
+      "id": "malformed_vtt",
+      "extension": "vtt",
+      "input": "WEBVTT\n\n00:90.000 --> 00:92.000\nHi",
+      "args": [],
+      "exit": 2,
+      "codes": []
+    },
+    {
+      "id": "source_alias",
+      "extension": "srt",
+      "input": "1\n00:00:00,000 --> 00:00:03,000\nHi\n",
+      "args": [
+        "--export-srt",
+        "input.srt"
+      ],
+      "exit": 2,
+      "codes": []
+    },
+    {
+      "id": "negative_threshold",
+      "extension": "json",
+      "input": [
+        {
+          "start": 0,
+          "end": 3,
+          "text": "Hello"
+        }
+      ],
+      "args": [
+        "--max-lines",
+        "0"
+      ],
+      "exit": 2,
+      "codes": []
+    },
+    {
+      "id": "missing_video",
+      "extension": "json",
+      "input": [
+        {
+          "start": 0,
+          "end": 3,
+          "text": "Hello"
+        }
+      ],
+      "args": [
+        "--video",
+        "absent.mp4"
+      ],
+      "exit": 2,
+      "codes": []
+    }
+  ]
+}
